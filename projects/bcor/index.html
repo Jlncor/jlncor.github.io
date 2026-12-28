@@ -1,0 +1,464 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>BCOR Tecnologia — Soluções que impulsionam resultados</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@400;500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg: #06070b;
+    --bg-panel: #0c0f18;
+    --bg-panel-2: #0f1320;
+    --cyan: #4beeff;
+    --magenta: #ef4bd8;
+    --violet: #8b7fff;
+    --ink: #eef1f8;
+    --muted: #8b93a8;
+    --line: rgba(255,255,255,0.08);
+  }
+  *{margin:0;padding:0;box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    background:var(--bg);
+    color:var(--ink);
+    font-family:'Inter',sans-serif;
+    line-height:1.6;
+    overflow-x:hidden;
+  }
+  h1,h2,h3{
+    font-family:'Chakra Petch',sans-serif;
+    letter-spacing:0.01em;
+  }
+  .eyebrow{
+    font-family:'JetBrains Mono',monospace;
+    font-size:0.72rem;
+    letter-spacing:0.18em;
+    text-transform:uppercase;
+    color:var(--cyan);
+    display:flex;
+    align-items:center;
+    gap:10px;
+  }
+  .eyebrow::before{
+    content:'';
+    width:18px;height:1px;
+    background:var(--cyan);
+    display:inline-block;
+  }
+  a{color:inherit;text-decoration:none;}
+  img{max-width:100%;display:block;}
+  .wrap{max-width:1180px;margin:0 auto;padding:0 28px;}
+  section{position:relative;}
+
+  /* background hex texture */
+  .hexfield{
+    position:fixed;inset:0;
+    z-index:0;
+    opacity:0.35;
+    pointer-events:none;
+    background-image:
+      radial-gradient(circle at 15% 20%, rgba(75,238,255,0.06), transparent 40%),
+      radial-gradient(circle at 85% 75%, rgba(239,75,216,0.06), transparent 40%);
+  }
+
+  /* NAV */
+  header{
+    position:sticky;top:0;z-index:50;
+    background:rgba(6,7,11,0.75);
+    backdrop-filter:blur(14px);
+    border-bottom:1px solid var(--line);
+  }
+  nav{
+    display:flex;align-items:center;justify-content:space-between;
+    padding:16px 28px;max-width:1180px;margin:0 auto;
+  }
+  .logo{display:flex;align-items:center;gap:10px;font-family:'Chakra Petch',sans-serif;font-weight:600;font-size:1.15rem;}
+  .logo .hex{
+    width:32px;height:32px;
+    display:flex;align-items:center;justify-content:center;
+    filter:drop-shadow(0 0 6px rgba(75,238,255,0.7));
+  }
+  .logo .bcor-b{color:var(--cyan);}
+  .logo .bcor-name{background:linear-gradient(90deg,var(--cyan),var(--magenta));-webkit-background-clip:text;background-clip:text;color:transparent;}
+  .navlinks{display:flex;gap:32px;font-size:0.9rem;color:var(--muted);}
+  .navlinks a:hover{color:var(--ink);}
+  .nav-cta{
+    border:1px solid var(--magenta);
+    padding:9px 18px;border-radius:6px;
+    font-size:0.85rem;font-weight:500;
+    color:var(--ink);
+    box-shadow:0 0 0 rgba(239,75,216,0);
+    transition:box-shadow .25s, background .25s;
+  }
+  .nav-cta:hover{box-shadow:0 0 16px rgba(239,75,216,0.45);background:rgba(239,75,216,0.08);}
+  .burger{display:none;flex-direction:column;gap:5px;cursor:pointer;background:none;border:none;}
+  .burger span{width:22px;height:2px;background:var(--ink);}
+
+  /* HERO */
+  .hero{
+    padding:110px 0 100px;
+    position:relative;
+    z-index:1;
+  }
+  .hero-grid{
+    display:grid;grid-template-columns:1.1fr 0.9fr;
+    gap:40px;align-items:center;
+  }
+  .hero h1{
+    font-size:clamp(2.2rem,4.4vw,3.4rem);
+    font-weight:700;
+    line-height:1.12;
+    margin:22px 0 20px;
+  }
+  .hero h1 .grad{
+    background:linear-gradient(90deg,var(--cyan),var(--violet) 55%,var(--magenta));
+    -webkit-background-clip:text;background-clip:text;color:transparent;
+  }
+  .hero p.lead{
+    color:var(--muted);
+    font-size:1.05rem;
+    max-width:480px;
+    margin-bottom:34px;
+  }
+  .hero-ctas{display:flex;gap:14px;flex-wrap:wrap;}
+  .btn-primary{
+    background:linear-gradient(90deg,var(--cyan),var(--magenta));
+    color:#06070b;font-weight:600;
+    padding:14px 26px;border-radius:7px;
+    font-size:0.95rem;
+    box-shadow:0 0 26px rgba(75,238,255,0.25);
+    transition:transform .2s, box-shadow .2s;
+  }
+  .btn-primary:hover{transform:translateY(-2px);box-shadow:0 0 34px rgba(239,75,216,0.4);}
+  .btn-ghost{
+    border:1px solid var(--line);
+    padding:14px 24px;border-radius:7px;
+    font-size:0.95rem;color:var(--ink);
+    transition:border-color .2s;
+  }
+  .btn-ghost:hover{border-color:var(--cyan);}
+
+  /* hero hex art */
+  .hero-art{
+    position:relative;
+    display:flex;align-items:center;justify-content:center;
+    height:380px;
+  }
+  .hex-outer{
+    width:280px;height:280px;
+    position:relative;
+    animation:float 6s ease-in-out infinite;
+  }
+  @keyframes float{
+    0%,100%{transform:translateY(0);}
+    50%{transform:translateY(-14px);}
+  }
+  .hex-outer svg{width:100%;height:100%;filter:drop-shadow(0 0 22px rgba(75,238,255,0.55));}
+  .hex-ring{
+    position:absolute;inset:-40px;
+    border:1px solid rgba(139,127,255,0.18);
+    clip-path:polygon(50% 0%, 100% 25%, 100% 75%, 50% 100%, 0% 75%, 0% 25%);
+    animation:spin 24s linear infinite;
+  }
+  @keyframes spin{to{transform:rotate(360deg);}}
+
+  .trustbar{
+    margin-top:70px;
+    padding-top:26px;
+    border-top:1px solid var(--line);
+    display:flex;gap:48px;flex-wrap:wrap;
+    color:var(--muted);font-size:0.85rem;
+  }
+  .trustbar strong{color:var(--ink);font-family:'Chakra Petch',sans-serif;font-size:1.3rem;display:block;}
+
+  /* SECTION HEADERS */
+  .sec-head{max-width:640px;margin-bottom:50px;}
+  .sec-head h2{font-size:clamp(1.6rem,3vw,2.3rem);margin-top:14px;font-weight:600;}
+  .sec-head p{color:var(--muted);margin-top:14px;font-size:1rem;}
+
+  section.about{padding:100px 0 60px;position:relative;z-index:1;}
+  .about-grid{display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:start;}
+  .about-grid p{color:var(--muted);margin-bottom:16px;}
+  .about-grid p strong{color:var(--ink);font-weight:600;}
+  .about-stats{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:var(--line);border:1px solid var(--line);border-radius:12px;overflow:hidden;}
+  .about-stats div{background:var(--bg-panel);padding:26px 22px;}
+  .about-stats .num{font-family:'Chakra Petch',sans-serif;font-size:2rem;font-weight:700;color:var(--cyan);}
+  .about-stats .lbl{color:var(--muted);font-size:0.85rem;margin-top:4px;}
+
+  /* SERVICES */
+  section.services{padding:80px 0 100px;position:relative;z-index:1;}
+  .svc-grid{
+    display:grid;grid-template-columns:repeat(3,1fr);gap:22px;
+  }
+  .svc-card{
+    background:var(--bg-panel);
+    border:1px solid var(--line);
+    padding:30px 26px;
+    position:relative;
+    clip-path:polygon(0 0, 100% 0, 100% calc(100% - 18px), calc(100% - 18px) 100%, 0 100%);
+    transition:transform .25s, border-color .25s, background .25s;
+  }
+  .svc-card:hover{transform:translateY(-6px);border-color:var(--cyan);background:var(--bg-panel-2);}
+  .svc-icon{
+    width:44px;height:44px;margin-bottom:20px;
+    display:flex;align-items:center;justify-content:center;
+    border-radius:8px;
+    background:linear-gradient(135deg, rgba(75,238,255,0.12), rgba(239,75,216,0.12));
+    border:1px solid rgba(75,238,255,0.3);
+  }
+  .svc-card h3{font-size:1.08rem;font-weight:600;margin-bottom:10px;}
+  .svc-card p{color:var(--muted);font-size:0.92rem;}
+
+  /* WHY */
+  section.why{padding:80px 0;position:relative;z-index:1;background:linear-gradient(180deg, transparent, rgba(75,238,255,0.03), transparent);}
+  .why-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:24px;}
+  .why-item{padding:24px 4px;border-top:2px solid;border-image:linear-gradient(90deg,var(--cyan),var(--magenta)) 1;}
+  .why-item h3{font-size:1rem;font-weight:600;margin-bottom:8px;}
+  .why-item p{color:var(--muted);font-size:0.88rem;}
+
+  /* CTA */
+  section.cta{padding:100px 0;position:relative;z-index:1;}
+  .cta-box{
+    background:var(--bg-panel);
+    border:1px solid var(--line);
+    border-radius:16px;
+    padding:60px 50px;
+    text-align:center;
+    position:relative;
+    overflow:hidden;
+  }
+  .cta-box::before{
+    content:'';position:absolute;inset:0;
+    background:radial-gradient(circle at 50% 0%, rgba(75,238,255,0.14), transparent 60%);
+  }
+  .cta-box h2{font-size:clamp(1.5rem,3vw,2.1rem);position:relative;margin-bottom:14px;}
+  .cta-box p{color:var(--muted);max-width:480px;margin:0 auto 30px;position:relative;}
+  .cta-box .btn-primary{position:relative;}
+
+  footer{
+    border-top:1px solid var(--line);
+    padding:40px 0;
+    position:relative;z-index:1;
+  }
+  .foot-grid{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:16px;}
+  .foot-grid .logo{font-size:1rem;}
+  footer .fmuted{color:var(--muted);font-size:0.82rem;}
+
+  @media (max-width:900px){
+    .navlinks{display:none;}
+    .burger{display:flex;}
+    .hero-grid{grid-template-columns:1fr;}
+    .hero-art{order:-1;height:240px;}
+    .hex-outer{width:180px;height:180px;}
+    .about-grid{grid-template-columns:1fr;gap:30px;}
+    .svc-grid{grid-template-columns:1fr 1fr;}
+    .why-grid{grid-template-columns:1fr 1fr;}
+  }
+  @media (max-width:560px){
+    .svc-grid{grid-template-columns:1fr;}
+    .why-grid{grid-template-columns:1fr;}
+    .trustbar{gap:24px;}
+    .cta-box{padding:44px 24px;}
+  }
+
+  @media (prefers-reduced-motion: reduce){
+    .hex-outer, .hex-ring{animation:none;}
+  }
+
+  a:focus-visible, button:focus-visible{outline:2px solid var(--cyan);outline-offset:3px;}
+</style>
+</head>
+<body>
+
+<div class="hexfield"></div>
+
+<header>
+  <nav>
+    <a href="#top" class="logo">
+      <span class="hex">
+        <svg viewBox="0 0 100 100" width="32" height="32">
+          <polygon points="50,4 92,27 92,73 50,96 8,73 8,27" fill="none" stroke="#4beeff" stroke-width="4"/>
+          <text x="50" y="64" text-anchor="middle" font-family="Chakra Petch, sans-serif" font-size="42" font-weight="700" fill="#4beeff">B</text>
+        </svg>
+      </span>
+      <span class="bcor-name">BCOR</span>
+    </a>
+    <div class="navlinks">
+      <a href="#sobre">Sobre</a>
+      <a href="#servicos">O que fazemos</a>
+      <a href="#diferenciais">Diferenciais</a>
+      <a href="#contato">Contato</a>
+    </div>
+    <a href="#contato" class="nav-cta">Falar com a BCOR</a>
+    <button class="burger" aria-label="Abrir menu"><span></span><span></span><span></span></button>
+  </nav>
+</header>
+
+<section class="hero" id="top">
+  <div class="wrap hero-grid">
+    <div>
+      <div class="eyebrow">Tecnologia para pequenas e médias empresas</div>
+      <h1>Soluções que <span class="grad">impulsionam resultados</span></h1>
+      <p class="lead">A BCOR reúne suporte técnico e desenvolvimento de software em um só lugar — para que a tecnologia da sua empresa simplesmente funcione, todos os dias.</p>
+      <div class="hero-ctas">
+        <a href="#contato" class="btn-primary">Falar com um especialista</a>
+        <a href="#servicos" class="btn-ghost">Conhecer as soluções</a>
+      </div>
+      <div class="trustbar">
+        <div><strong>5 anos</strong>de mercado</div>
+        <div><strong>Suporte</strong>ágil e contínuo</div>
+        <div><strong>Software</strong>sob medida</div>
+      </div>
+    </div>
+    <div class="hero-art">
+      <div class="hex-ring"></div>
+      <div class="hex-outer">
+        <svg viewBox="0 0 200 200">
+          <polygon points="100,8 184,54 184,146 100,192 16,146 16,54" fill="none" stroke="#4beeff" stroke-width="3"/>
+          <text x="100" y="128" text-anchor="middle" font-family="Chakra Petch, sans-serif" font-size="88" font-weight="700" fill="#4beeff">B</text>
+        </svg>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="about" id="sobre">
+  <div class="wrap about-grid">
+    <div>
+      <div class="eyebrow">Sobre a BCOR</div>
+      <h2 style="margin:14px 0 20px;font-size:clamp(1.5rem,3vw,2rem);">5 anos entendendo tecnologia. Hoje, parceiros do seu negócio.</h2>
+      <p>Há <strong>5 anos</strong> ajudamos pessoas e empresas a resolver problemas de tecnologia no dia a dia. Nesse caminho, percebemos que o maior desafio não é pontual — é manter tudo funcionando, atualizado e seguro, mês após mês.</p>
+      <p>Por isso, a BCOR se tornou uma <strong>empresa de tecnologia completa</strong>, com suporte técnico e desenvolvimento de software sob medida para pequenos e médios negócios.</p>
+    </div>
+    <div class="about-stats">
+      <div><div class="num">01</div><div class="lbl">Backup e segurança</div></div>
+      <div><div class="num">02</div><div class="lbl">Suporte técnico remoto</div></div>
+      <div><div class="num">03</div><div class="lbl">Manutenção preventiva</div></div>
+      <div><div class="num">04</div><div class="lbl">Software sob medida</div></div>
+    </div>
+  </div>
+</section>
+
+<section class="services" id="servicos">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="eyebrow">O que fazemos</div>
+      <h2>Tudo o que sua empresa precisa em tecnologia</h2>
+      <p>Do suporte técnico ao desenvolvimento de software, a BCOR acompanha o ciclo completo da tecnologia da sua empresa.</p>
+    </div>
+    <div class="svc-grid">
+      <div class="svc-card">
+        <div class="svc-icon">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#ef4bd8" stroke-width="1.8"><path d="M9 19v-3a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2v3"/><circle cx="12" cy="7" r="4"/></svg>
+        </div>
+        <h3>Suporte técnico remoto</h3>
+        <p>Atendimento contínuo via WhatsApp para resolver problemas antes que atrapalhem sua rotina.</p>
+      </div>
+      <div class="svc-card">
+        <div class="svc-icon">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#4beeff" stroke-width="1.8"><path d="M12 2v4M12 18v4M4.9 4.9l2.9 2.9M16.2 16.2l2.9 2.9M2 12h4M18 12h4M4.9 19.1l2.9-2.9M16.2 7.8l2.9-2.9"/></svg>
+        </div>
+        <h3>Manutenção e upgrades</h3>
+        <p>Formatação, limpeza, instalação de SSD e memória para dar mais vida útil aos seus equipamentos.</p>
+      </div>
+      <div class="svc-card">
+        <div class="svc-icon">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#ef4bd8" stroke-width="1.8"><path d="M4 4h16v12H4z"/><path d="M9 20h6M12 16v4"/></svg>
+        </div>
+        <h3>Backup e segurança</h3>
+        <p>Rotinas de backup em nuvem e proteção contra vírus e perda de dados importantes.</p>
+      </div>
+      <div class="svc-card">
+        <div class="svc-icon">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#4beeff" stroke-width="1.8"><path d="M8 9l-4 3 4 3M16 9l4 3-4 3M13 6l-2 12"/></svg>
+        </div>
+        <h3>Desenvolvimento de software</h3>
+        <p>Sistemas sob medida para automatizar processos e resolver problemas específicos do seu negócio.</p>
+      </div>
+      <div class="svc-card">
+        <div class="svc-icon">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#ef4bd8" stroke-width="1.8"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/></svg>
+        </div>
+        <h3>Projetos de TI para empresas</h3>
+        <p>Instalação de redes, configuração de estações de trabalho e migração para novos ambientes de trabalho.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="why" id="diferenciais">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="eyebrow">Por que a BCOR</div>
+      <h2>Um único parceiro de tecnologia</h2>
+    </div>
+    <div class="why-grid">
+      <div class="why-item">
+        <h3>Tudo em um só lugar</h3>
+        <p>Equipamento, suporte e software sem precisar falar com fornecedores diferentes.</p>
+      </div>
+      <div class="why-item">
+        <h3>Atendimento ágil</h3>
+        <p>Respostas rápidas por WhatsApp, sem burocracia e sem enrolação.</p>
+      </div>
+      <div class="why-item">
+        <h3>Experiência real</h3>
+        <p>5 anos entendendo as dores de quem usa tecnologia no dia a dia do negócio.</p>
+      </div>
+      <div class="why-item">
+        <h3>Relação contínua</h3>
+        <p>Não paramos no primeiro atendimento — acompanhamos sua empresa continuamente.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="cta" id="contato">
+  <div class="wrap">
+    <div class="cta-box">
+      <div class="eyebrow" style="justify-content:center;">Vamos conversar</div>
+      <h2>Conte pra gente o que sua empresa precisa</h2>
+      <p>Fale com a BCOR e descubra a melhor solução em suporte técnico ou software para o seu negócio.</p>
+      <a href="https://wa.me/5511945217896" class="btn-primary" target="_blank" rel="noopener">Falar no WhatsApp</a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap foot-grid">
+    <a href="#top" class="logo">
+      <span class="hex">
+        <svg viewBox="0 0 100 100" width="26" height="26">
+          <polygon points="50,4 92,27 92,73 50,96 8,73 8,27" fill="none" stroke="#4beeff" stroke-width="4"/>
+          <text x="50" y="64" text-anchor="middle" font-family="Chakra Petch, sans-serif" font-size="42" font-weight="700" fill="#4beeff">B</text>
+        </svg>
+      </span>
+      <span class="bcor-name">BCOR</span>
+    </a>
+    <p class="fmuted">© <span id="year"></span> BCOR Tecnologia. Todos os direitos reservados.</p>
+  </div>
+</footer>
+
+<script>
+  document.getElementById('year').textContent = new Date().getFullYear();
+  const burger = document.querySelector('.burger');
+  const navlinks = document.querySelector('.navlinks');
+  burger.addEventListener('click', () => {
+    navlinks.style.display = navlinks.style.display === 'flex' ? 'none' : 'flex';
+    navlinks.style.flexDirection = 'column';
+    navlinks.style.position = 'absolute';
+    navlinks.style.top = '64px';
+    navlinks.style.right = '28px';
+    navlinks.style.background = '#0c0f18';
+    navlinks.style.border = '1px solid rgba(255,255,255,0.08)';
+    navlinks.style.padding = '16px 22px';
+    navlinks.style.borderRadius = '10px';
+    navlinks.style.gap = '14px';
+  });
+</script>
+
+</body>
+</html>
