@@ -1,8 +1,8 @@
 # Juliana Correia
 
-Desenvolvimento web • E-commerce • Tráfego pago • Suporte técnico • Compras B2B
+Desenvolvimento web • E-commerce • Tráfego pago • Criativos • Suporte técnico
 
-Profissional com experiência em sites, landing pages, lojas virtuais, automações, campanhas digitais, suporte técnico e compras corporativas. Busco oportunidades remotas em desenvolvimento web, e-commerce, operações digitais, suporte e procurement.
+Sites, landing pages, lojas virtuais, automações, criativos, campanhas digitais e suporte técnico para clientes.
 
 ## Projetos desenvolvidos para clientes
 
@@ -13,14 +13,7 @@ Profissional com experiência em sites, landing pages, lojas virtuais, automaç�
 
 ## Competências
 
-HTML, sites responsivos, landing pages, lojas virtuais, Nuvemshop, tráfego pago, redes sociais, automação, suporte técnico, compras de TI, negociação B2B, fornecedores e atendimento ao cliente.
-
-## Experiência
-
-- Desenvolvimento Web — Digital Mate (10/2025–06/2026)
-- Analista de Suporte — QUALITY (01/2025–05/2025)
-- Compradora — Dig Tecnologia (09/2020–02/2023)
-- Compradora — Garja (07/2017–06/2020)
+HTML, sites responsivos, landing pages, lojas virtuais, Nuvemshop, tráfego pago, redes sociais, automação, suporte técnico e atendimento ao cliente.
 
 ## Formação
 
